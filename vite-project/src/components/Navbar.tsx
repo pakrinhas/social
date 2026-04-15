@@ -6,8 +6,10 @@ export const Navbar = () => {
 
     const [menuOpen, setMenuOpen] = useState(false);
     const {signInWithGitHub, signOut, user} = useAuth();
+
+    const displayName = user?.user_metadata.user_name || user?.email;
     return (
-    <nav className = "fixed top-0 w-full z-40 bg-[rgba(10,10,10,0.8)] backdrop-blur-lg border-b border-white/10 shadow-lg">
+    <nav className = "fixed top-0 w-full z-40 bg-[rgba(14, 13, 13, 0.8)] backdrop-blur-lg border-b border-white/10 shadow-lg">
         <div className= "max-w-5xl mx-auto px-4">
            <div className= "flex justify-between items-center h-16">
                 <Link to="/" className="font-mono text-xl font-bold text-white">
@@ -37,6 +39,29 @@ export const Navbar = () => {
                     >
                         Create Community 
                     </Link>
+
+                </div>
+                
+                {/* Desktop Auth */}
+                <div className = "hidden md:flex items-center">
+                    {user ? (
+                        <div className = "flex items-center space-x-4">
+                                {user.user_metadata.avatar_url && (
+                                    <img src={user.user_metadata.avatar_url} 
+                                    alt="User Avatar" 
+                                    className="w-8 h-8 rounded-full inline-block mr-2" />
+                                )}
+                            <span className = "text-gray-300">{displayName}</span>
+                            <button onClick={signOut} 
+                            className = "bg-red-500 px-3 py-1 rounded">
+                                Sign Out</button>
+                        </div>
+                    ) : (
+                        <button onClick={signInWithGitHub}
+                        className = "bg-green-500 px-3 py-1 rounded"
+                        >
+                            Sign In With GitHub</button>
+                    )}
                 </div>
 
                {/* Mobile Menu Button*/}
@@ -54,6 +79,7 @@ export const Navbar = () => {
                     viewBox="0 0 24 24"
                     xmlns="http://www.w3.org/2000/svg"
                     >              
+
                     {/* Change icon based on menu state */}
                     {menuOpen ? (
                         <path 
@@ -76,10 +102,7 @@ export const Navbar = () => {
                 </div>
             </div>
 
-                {/* Desktop Auth */}
-                <div>
-                    <button onClick={signInWithGitHub}>Sign In With GitHub</button>
-                </div>
+                
 
                 {/* Mobile Menu */}
                 {menuOpen && (
